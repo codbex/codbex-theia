@@ -10,6 +10,7 @@
  */
 package com.codbex.theia.integration.tests;
 
+import org.eclipse.dirigible.tests.framework.browser.HtmlAttribute;
 import org.eclipse.dirigible.tests.framework.browser.HtmlElementType;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,6 @@ class HomePageIT extends TheiaIntegrationTest {
     void testOpenHomepage() {
         ide.openHomePage();
 
-        browser.assertElementExistsByTypeAndText(HtmlElementType.HEADER5, "codbex");
+        browser.clickOnElementByAttributePattern(HtmlElementType.DIV, HtmlAttribute.CLASS, "xterm-screen");
     }
 }

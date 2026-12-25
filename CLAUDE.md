@@ -17,7 +17,7 @@ codbex-theia is a codbex product (see https://www.codbex.com/products/): a Dirig
 Maven multi-module project under parent `com.codbex.platform:codbex-platform-parent` (the parent defines build profiles, plugin config, and dependency versions — it is external, not in this repo):
 
 - `application/` — the Spring Boot app. `TheiaApplication` is the entry point; it scans `org.eclipse.dirigible` and excludes the default JDBC/JPA autoconfiguration (Dirigible manages datasources itself). Also contains the `Dockerfile`.
-- `branding/` — Dirigible branding resources (logo, favicon, `branding.js`) served under `/services/web/ide-branding/`. Packaged as a jar and consumed by `application`.
+- `branding/` — Dirigible branding resources (logo, favicon; wired through the `DIRIGIBLE_BRANDING_*` keys in `dirigible.properties`) served under `/services/web/ide-branding/`. Packaged as a jar and consumed by `application`.
 - `integration-tests/` — Selenium/browser-driven integration tests built on `dirigible-tests-framework` / `dirigible-tests-base`. No production code.
 
 ## Build & run
@@ -48,7 +48,7 @@ cd application && docker build . --tag ghcr.io/codbex/codbex-theia:latest
 docker run --name theia -p 80:80 ghcr.io/codbex/codbex-theia:latest
 ```
 
-The Docker image is based on `amazoncorretto:21-alpine` and installs `ttyd`, `nodejs`/`npm`, `esbuild`, `typescript`, and `git` — these are runtime requirements of the terminal and JavaScript engine components.
+The Docker image is based on `amazoncorretto:21-alpine` and installs `ttyd`, `nodejs`/`npm`, `esbuild`, `typescript`, and `git` — `ttyd` is a runtime requirement of the terminal component, the rest are tools for the shell user (no server-side JavaScript engine is bundled).
 
 ### Running a single test
 
@@ -76,7 +76,7 @@ Security backends are pluggable via the included components: `basic` (default), 
 
 ## Configuration
 
-- `application/src/main/resources/dirigible.properties` — Dirigible product config. Notable: `DIRIGIBLE_MULTI_TENANT_MODE=false`, `DIRIGIBLE_PRODUCT_TYPE=terminal`, `DIRIGIBLE_HOME_URL=services/web/ide-terminal/` (the terminal is the landing page). `${project.version}` / `${git.commit.id}` are filled at build time via resource filtering.
+- `application/src/main/resources/dirigible.properties` — Dirigible product config. Notable: `DIRIGIBLE_MULTI_TENANT_MODE=false`, `DIRIGIBLE_PRODUCT_TYPE=terminal`, `DIRIGIBLE_HOME_URL=services/web/view-terminal/terminal.html` (the terminal is the landing page). `${project.version}` / `${git.commit.id}` are filled at build time via resource filtering.
 - `application-app-default.properties` — sets `server.port=80`.
 
 ## Conventions

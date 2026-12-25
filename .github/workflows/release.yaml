@@ -37,5 +37,5 @@ jobs:
         
         ## Access points:
         
-        - [/services/web/ide-terminal/](http://localhost/services/web/ide-terminal/) - Terminal Perspective
+        - [/services/web/view-terminal/terminal.html](http://localhost/services/web/view-terminal/terminal.html) - Terminal
     secrets: inherit
