@@ -39,7 +39,7 @@ public class TheiaTerminalIT extends TheiaIntegrationTest {
     }
 
     private void enterCommand(String command) {
-        this.browser.clickOnElementByAttributePattern(HtmlElementType.CANVAS, HtmlAttribute.CLASS, "xterm-link-layer");
+        this.browser.clickOnElementByAttributePattern(HtmlElementType.DIV, HtmlAttribute.CLASS, "xterm-screen");
         this.browser.type(command);
         this.browser.pressEnter();
     }
